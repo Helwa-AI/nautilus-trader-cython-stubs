@@ -75,7 +75,8 @@ class Actor(Component):
     clock: Clock | None
     greeks: GreeksCalculator | None
     log: Any # Logger type from Component
-    config: ActorConfig
+    @property
+    def config(self) -> ActorConfig: ...
     trader_id: UUID4 | None
     _log_events: bool
     _log_commands: bool

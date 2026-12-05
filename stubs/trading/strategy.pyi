@@ -84,7 +84,8 @@ class Strategy(Actor):
     order_id_tag: str
     use_uuid_client_order_ids: bool
     use_hyphens_in_client_order_ids: bool
-    config: StrategyConfig
+    @property
+    def config(self) -> StrategyConfig: ...
     oms_type: OmsType
     external_order_claims: list[InstrumentId]
     manage_contingent_orders: bool
