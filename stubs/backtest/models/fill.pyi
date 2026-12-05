@@ -29,6 +29,11 @@ class FillModel:
     TypeError
         If `random_seed` is not None and not of type `int`.
     """
+
+    prob_fill_on_limit: float
+    """The probability of limit orders filling on the limit price.\n\n:returns: `bool`"""
+    prob_slippage: float
+    """The probability of aggressive order execution slipping.\n\n:returns: `bool`"""
     def __init__(
         self,
         prob_fill_on_limit: float = 1.0,

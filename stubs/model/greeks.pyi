@@ -11,6 +11,9 @@ from nautilus_trader.model.identifiers import InstrumentId
 from nautilus_trader.model.identifiers import StrategyId
 from nautilus_trader.model.identifiers import Venue
 from nautilus_trader.model.position import Position
+from nautilus_trader.model.enums import AssetClass as AssetClass
+from nautilus_trader.model.enums import InstrumentClass as InstrumentClass
+from nautilus_trader.model.enums import PriceType as PriceType
 
 class GreeksCalculator:
     """

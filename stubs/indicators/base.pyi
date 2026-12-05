@@ -15,6 +15,13 @@ class Indicator:
     This class should not be used directly, but through a concrete subclass.
     """
 
+    name: str
+    """The name of the indicator.\n\n:returns: `str`"""
+    has_inputs: bool
+    """If the indicator has received inputs.\n\n:returns: `bool`"""
+    initialized: bool
+    """If the indicator is warmed up and initialized.\n\n:returns: `bool`"""
+
     def __init__(self, params: list): ...
     def __repr__(self) -> str: ...
     def handle_quote_tick(self, tick: QuoteTick) -> None: 

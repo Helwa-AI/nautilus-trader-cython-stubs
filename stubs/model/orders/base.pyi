@@ -27,6 +27,7 @@ from nautilus_trader.model.objects import Currency
 from nautilus_trader.model.objects import Money
 from nautilus_trader.model.objects import Price
 from nautilus_trader.model.objects import Quantity
+from nautilus_trader.model.enums import order_status_to_str as order_status_to_str
 
 STOP_ORDER_TYPES: set[OrderType]
 LIMIT_ORDER_TYPES: set[OrderType]
@@ -46,6 +47,9 @@ class Order:
     --------
     This class should not be used directly, but through a concrete subclass.
     """
+
+    overfill_qty: Quantity
+    """The order total overfill quantity (filled beyond original quantity).\n\n:returns: `Quantity`"""
 
     trader_id: StrategyId
     strategy_id: StrategyId

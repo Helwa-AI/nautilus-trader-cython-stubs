@@ -21,6 +21,13 @@ class TickScheme:
         If `name` is not a valid string.
     """
 
+    name: str
+    """The name of the scheme.\n\n:returns: `str`"""
+    min_price: Price
+    """The minimum valid price for the scheme.\n\n:returns: `Price`"""
+    max_price: Price
+    """The maximum valid price for the scheme.\n\n:returns: `Price`"""
+
     def __init__(
         self,
         name: str,

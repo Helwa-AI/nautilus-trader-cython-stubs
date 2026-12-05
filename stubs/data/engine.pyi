@@ -19,6 +19,14 @@ from nautilus_trader.model.instruments.base import Instrument
 from nautilus_trader.common.component import Component
 from nautilus_trader.common.component import TimeEvent
 from nautilus_trader.model.instruments.synthetic import SyntheticInstrument
+from nautilus_trader.data.aggregation import BarAggregator
+from nautilus_trader.data.aggregation import SpreadQuoteAggregator
+from nautilus_trader.model.data import BarAggregation
+from nautilus_trader.common.enums import LogColor as LogColor
+from nautilus_trader.core.datetime import min_date as min_date
+from nautilus_trader.core.datetime import time_object_to_dt as time_object_to_dt
+from nautilus_trader.model.enums import RecordFlag as RecordFlag
+from nautilus_trader.persistence.funcs import parse_filters_expr as parse_filters_expr
 
 TimeRangeGenerator = Callable[[int, Dict[str, Any]], Generator[int, bool, None]]
 
@@ -44,6 +52,58 @@ class DataEngine(Component):
     config : DataEngineConfig, optional
         The configuration for the instance.
     """
+
+    _cache: Cache
+    _default_client: DataClient
+    _external_clients: set[ClientId]
+    _catalogs: dict[str, BaseDataCatalog]
+    _clients: dict[ClientId, DataClient]
+    _routing_map: dict[Venue, DataClient]
+    _order_book_intervals: dict
+    _bar_aggregators: dict[tuple[BarType, UUID4], BarAggregator]
+    _spread_quote_aggregators: dict[tuple[InstrumentId, UUID4], SpreadQuoteAggregator]
+    _spread_quote_aggregator_handlers: dict[InstrumentId, list]
+    _synthetic_quote_feeds: dict[InstrumentId, list[SyntheticInstrument]]
+    _synthetic_trade_feeds: dict[InstrumentId, list[SyntheticInstrument]]
+    _subscribed_synthetic_quotes: list[InstrumentId]
+    _subscribed_synthetic_trades: list[InstrumentId]
+    _buffered_deltas_map: dict[InstrumentId, list[OrderBookDelta]]
+    _snapshot_info: dict[str, SnapshotInfo]
+    _option_chain_managers: dict
+    _option_chain_instrument_index: dict
+    _option_chain_timer_names: dict
+    _pending_option_chain_requests: dict
+    _request_group_parent_request: dict[UUID4, RequestData]
+    _request_group_n_components: dict[UUID4, int]
+    _request_group_parent_request_id: dict[UUID4, UUID4]
+    _request_group_responses: dict[UUID4, list]
+    _long_request_generator: dict[UUID4, Any]
+    _requests: dict[UUID4, RequestData]
+    _parent_long_request_id: dict[UUID4, UUID4]
+    _parent_join_request_id: dict[UUID4, UUID4]
+    _parent_request_id: dict[UUID4, UUID4]
+    _disable_historical_cache: bool
+    _bar_types_params: dict[UUID4, dict[str, Any]]
+    _time_bars_interval_type: str
+    _time_bars_timestamp_on_close: bool
+    _time_bars_skip_first_non_full_bar: bool
+    _time_bars_build_with_no_updates: bool
+    _time_bars_origin_offset: dict[BarAggregation, Any]
+    _time_bars_build_delay: int
+    _validate_data_sequence: bool
+    _buffer_deltas: bool
+    _emit_quotes_from_book: bool
+    _emit_quotes_from_book_depths: bool
+    debug: bool
+    """If debug mode is active (will provide extra debug logging).\n\n:returns: `bool`"""
+    command_count: int
+    """The total count of data commands received by the engine.\n\n:returns: `int`"""
+    request_count: int
+    """The total count of data requests received by the engine.\n\n:returns: `int`"""
+    response_count: int
+    """The total count of data responses received by the engine.\n\n:returns: `int`"""
+    data_count: int
+    """The total count of data stream objects received by the engine.\n\n:returns: `int`"""
     def __init__(
         self,
         msgbus: MessageBus,
@@ -396,3 +456,6 @@ class DataEngine(Component):
     def _unsubscribe_spread_quote_aggregator(self, client: MarketDataClient, command: UnsubscribeQuoteTicks) -> None: ...
 
     def _get_spread_quote_aggregator_key(self, spread_instrument_id: InstrumentId, request_id: UUID4 = None) -> Tuple[InstrumentId, UUID4]: ...
+
+
+class SnapshotInfo: ...

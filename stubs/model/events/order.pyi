@@ -2903,6 +2903,9 @@ class OrderUpdated(OrderEvent):
         If `quantity` is not positive (> 0).
     """
 
+    is_quote_quantity: bool
+    """If the order quantity is denominated in the quote currency.\n\n:returns: `bool`"""
+
     quantity: Quantity
     price: Price | None
     trigger_price: Price | None

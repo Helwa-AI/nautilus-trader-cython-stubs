@@ -9,6 +9,8 @@ from nautilus_trader.execution.messages import CancelOrder
 from nautilus_trader.execution.messages import ModifyOrder
 from nautilus_trader.execution.messages import SubmitOrder
 from nautilus_trader.execution.messages import SubmitOrderList
+from nautilus_trader.accounting.factory import AccountFactory as AccountFactory
+from nautilus_trader.common.config import NautilusConfig as NautilusConfig
 
 class BacktestExecClient(ExecutionClient):
     """

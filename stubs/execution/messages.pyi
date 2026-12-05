@@ -283,6 +283,9 @@ class GeneratePositionStatusReports(ExecutionReportCommand):
     params : dict[str, object], optional
         Additional parameters for the command.
     """
+
+    log_receipt_level: LogLevel
+    """The log level for logging received reports.\n\n:returns: `LogLevel`"""
     def __init__(
         self,
         instrument_id: InstrumentId | None,
@@ -978,6 +981,9 @@ class QueryAccount(Command):
     params : dict[str, object], optional
         Additional parameters for the command.
     """
+
+    params: dict
+    """Additional parameters for the command.\n\n:returns: `dict[str, object]`"""
 
     client_id: ClientId
     trader_id: TraderId

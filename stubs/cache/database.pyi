@@ -23,6 +23,11 @@ from nautilus_trader.model.orders.base import Order
 from nautilus_trader.model.position import Position
 from nautilus_trader.serialization.base import Serializer
 from nautilus_trader.trading.strategy import Strategy
+from nautilus_trader.cache.transformers import transform_account_from_pyo3 as transform_account_from_pyo3
+from nautilus_trader.cache.transformers import transform_currency_from_pyo3 as transform_currency_from_pyo3
+from nautilus_trader.cache.transformers import transform_instrument_from_pyo3 as transform_instrument_from_pyo3
+from nautilus_trader.cache.transformers import transform_order_from_pyo3 as transform_order_from_pyo3
+from nautilus_trader.common.config import msgspec_encoding_hook as msgspec_encoding_hook
 
 class CacheDatabaseAdapter(CacheDatabaseFacade):
     """

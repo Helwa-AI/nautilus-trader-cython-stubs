@@ -38,6 +38,15 @@ class DataCommand(Command):
     --------
     This class should not be used directly, but through a concrete subclass.
     """
+
+    client_id: ClientId | None
+    """The data client ID for the command.\n\n:returns: `ClientId` or ``None``"""
+    venue: Venue | None
+    """The venue for the command.\n\n:returns: `Venue` or ``None``"""
+    data_type: DataType
+    """The command data type.\n\n:returns: `type`"""
+    params: dict[str, Any] | None
+    """Additional specific parameters for the command.\n\n:returns: `dict[str, object]` or ``None``"""
     def __init__(
         self,
         data_type: DataType,
@@ -79,6 +88,9 @@ class SubscribeData(DataCommand):
         If both `client_id` and `venue` are both ``None`` (not enough routing info).
 
     """
+
+    instrument_id: InstrumentId | None
+    """The instrument ID for the subscription.\n\n:returns: `InstrumentId` or ``None``"""
     def __init__(
         self,
         data_type: DataType,
@@ -215,6 +227,15 @@ class SubscribeOrderBook(SubscribeData):
  ValueError
         If `interval_ms` is negative (< 0).
     """
+
+    book_type: BookType
+    """The order book type."""
+    depth: int
+    """The maximum depth for the subscription."""
+    managed: bool
+    """If an order book should be managed by the data engine based on the subscribed feed."""
+    interval_ms: int
+    """The order book snapshot interval in milliseconds (must be positive for snapshots)."""
     def __init__(
         self,
         instrument_id: InstrumentId,
@@ -473,6 +494,9 @@ class SubscribeBars(SubscribeData):
         If both `client_id` and `venue` are both ``None`` (not enough routing info).
 
     """
+
+    bar_type: BarType
+    """The bar type for the subscription."""
     def __init__(
         self,
         bar_type: BarType,
@@ -675,6 +699,9 @@ class UnsubscribeData(DataCommand):
         If both `client_id` and `venue` are both ``None`` (not enough routing info).
 
     """
+
+    instrument_id: InstrumentId | None
+    """The instrument ID for the subscription.\n\n:returns: `InstrumentId` or ``None``"""
     def __init__(
         self,
         data_type: DataType,
@@ -1024,6 +1051,9 @@ class UnsubscribeBars(UnsubscribeData):
         If both `client_id` and `venue` are both ``None`` (not enough routing info).
 
     """
+
+    bar_type: BarType
+    """The bar type for the subscription.\n\n:returns: `BarType`"""
     def __init__(
         self,
         bar_type: BarType,
@@ -1221,6 +1251,23 @@ class RequestData(Request):
         If both `client_id` and `venue` are both ``None`` (not enough routing info).
 
     """
+
+    data_type: DataType
+    """The request data type.\n\n:returns: `type`"""
+    instrument_id: InstrumentId
+    """The instrument ID for the request.\n\n:returns: `InstrumentId`"""
+    start: datetime
+    """The start datetime (UTC) of request time range (inclusive)."""
+    end: datetime
+    """The end datetime (UTC) of request time range."""
+    limit: int
+    """The limit on the amount of data to return for the request."""
+    client_id: ClientId | None
+    """The data client ID for the request.\n\n:returns: `ClientId` or ``None``"""
+    venue: Venue | None
+    """The venue for the request.\n\n:returns: `Venue` or ``None``"""
+    params: dict[str, Any] | None
+    """Additional specific parameters for the command.\n\n:returns: `dict[str, object]` or ``None``"""
     def __init__(
         self,
         data_type: DataType,
@@ -1631,6 +1678,9 @@ class RequestBars(RequestData):
         If both `client_id` and `venue` are both ``None`` (not enough routing info).
 
     """
+
+    bar_type: BarType
+    """The bar type for the request.\n\n:returns: `BarType`"""
     def __init__(
         self,
         bar_type: BarType,
@@ -1776,6 +1826,9 @@ class RequestJoin(RequestData):
         If both `client_id` and `venue` are both ``None`` (not enough routing info).
 
     """
+
+    request_ids: tuple
+    """The tuple of sub-request IDs.\n\n:returns: `tuple[UUID4]`"""
 
     def __init__(
         self,

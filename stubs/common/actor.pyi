@@ -44,6 +44,8 @@ from nautilus_trader.model.instruments.base import Instrument
 from nautilus_trader.model.instruments.synthetic import SyntheticInstrument
 from nautilus_trader.model.options import OptionChainSlice
 from nautilus_trader.portfolio.base import PortfolioFacade
+from nautilus_trader.common.executor import ActorExecutor as ActorExecutor
+from nautilus_trader.common.signal import generate_signal_class as generate_signal_class
 
 class Actor(Component):
     """
@@ -64,6 +66,9 @@ class Actor(Component):
     - This class should not be used directly, but through a concrete subclass.
     - Do not call components such as `clock` and `logger` in the `__init__` prior to registration.
     """
+
+    portfolio: PortfolioFacade
+    """The read-only portfolio for the actor.\n\n:returns: `PortfolioFacade`"""
 
     msgbus: MessageBus | None
     cache: CacheFacade | None

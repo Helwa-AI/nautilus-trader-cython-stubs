@@ -108,6 +108,11 @@ class Cfd(Instrument):
 
     """
 
+    base_currency: Currency | None
+    """The base currency for the instrument.\n\n:returns: `Currency` or ``None``"""
+    isin: str | None
+    """The instruments International Securities Identification Number (ISIN).\n\n:returns: `str` or ``None``"""
+
     def __init__(
         self,
         instrument_id: InstrumentId,

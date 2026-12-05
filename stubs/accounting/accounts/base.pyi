@@ -12,6 +12,7 @@ from nautilus_trader.model.objects import Money
 from nautilus_trader.model.objects import Price
 from nautilus_trader.model.objects import Quantity
 from nautilus_trader.model.position import Position
+from nautilus_trader.accounting.error import AccountBalanceNegative as AccountBalanceNegative
 
 class Account:
     """

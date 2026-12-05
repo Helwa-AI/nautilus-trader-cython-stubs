@@ -1,5 +1,9 @@
 from collections.abc import Callable
 from typing import Any
+from nautilus_trader.execution.reports import ExecutionMassStatus as ExecutionMassStatus
+from nautilus_trader.execution.reports import FillReport as FillReport
+from nautilus_trader.execution.reports import OrderStatusReport as OrderStatusReport
+from nautilus_trader.execution.reports import PositionStatusReport as PositionStatusReport
 
 _OBJECT_TO_DICT_MAP: dict[str, Callable[[Any], dict]] = ...
 _OBJECT_FROM_DICT_MAP: dict[str, Callable[[dict], Any]] = ...

@@ -101,6 +101,13 @@ class CryptoPerpetual(Instrument):
 
     """
 
+    base_currency: Currency
+    """The base currency for the instrument.\n\n:returns: `Currency`"""
+    settlement_currency: Currency
+    """The settlement currency for the instrument.\n\n:returns: `Currency`"""
+    is_quanto: bool
+    """If the instrument is quanto.\n\n:returns: `bool`"""
+
     def __init__(
         self,
         instrument_id: InstrumentId,

@@ -78,6 +78,8 @@ class ExecutionClient(Component):
     This class should not be used directly, but through a concrete subclass.
     """
 
+    _cache: Cache
+
     trader_id: Any
     venue: Any
     oms_type: Any

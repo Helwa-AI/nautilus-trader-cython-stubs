@@ -36,6 +36,9 @@ class FiniteStateMachine:
         If `state_parser` not of type `Callable` or ``None``.
     """
 
+    state: int
+    """The current state of the FSM.\n\n:returns: `int / C Enum`"""
+
     def __init__(
         self,
         state_transition_table: dict,

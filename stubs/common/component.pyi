@@ -19,6 +19,7 @@ from nautilus_trader.model.identifiers import ComponentId
 from nautilus_trader.model.identifiers import Identifier
 from nautilus_trader.model.identifiers import TraderId
 from nautilus_trader.serialization.base import Serializer
+from nautilus_trader.core.rust.common import ComponentState as PyComponentState
 
 _COMPONENT_CLOCKS: dict[UUID4, list[TestClock]]
 _FORCE_STOP: bool
@@ -981,6 +982,10 @@ class Component:
     --------
     This class should not be used directly, but through a concrete subclass.
     """
+
+    _clock: Clock
+    _log: Logger
+    _msgbus: MessageBus
 
     trader_id: TraderId | None
     id: Identifier

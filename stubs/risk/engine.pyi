@@ -21,6 +21,7 @@ from nautilus_trader.model.objects import Quantity
 from nautilus_trader.model.orders.base import Order
 from nautilus_trader.model.orders.list import OrderList
 from nautilus_trader.portfolio.base import PortfolioFacade
+from nautilus_trader.common.component import Throttler
 
 class RiskEngine(Component):
     """
@@ -53,6 +54,12 @@ class RiskEngine(Component):
     TypeError
         If `config` is not of type `RiskEngineConfig`.
     """
+
+    _portfolio: PortfolioFacade
+    _cache: Cache
+    _max_notional_per_order: dict
+    _order_submit_throttler: Throttler
+    _order_modify_throttler: Throttler
 
     trading_state: TradingState
     is_bypassed: bool
