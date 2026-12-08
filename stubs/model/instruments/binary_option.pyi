@@ -71,6 +71,15 @@ class BinaryOption(Instrument):
 
     """
 
+    outcome: str | None
+    """The binary outcome of the market.\n\n:returns: `str` or ``None``"""
+    description: str | None
+    """The market description.\n\n:returns: `str` or ``None``"""
+    activation_ns: int
+    """UNIX timestamp (nanoseconds) for contract activation.\n\n:returns: `unit64_t`"""
+    expiration_ns: int
+    """UNIX timestamp (nanoseconds) for contract expiration.\n\n:returns: `unit64_t`"""
+
     def __init__(
         self,
         instrument_id: InstrumentId,

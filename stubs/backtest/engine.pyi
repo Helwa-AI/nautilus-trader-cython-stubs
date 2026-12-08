@@ -31,7 +31,7 @@ from nautilus_trader.backtest.results import BacktestResult
 from nautilus_trader.cache.base import CacheFacade
 from nautilus_trader.common.actor import Actor
 from nautilus_trader.common.component import Logger
-from nautilus_trader.config import BacktestEngineConfig
+from nautilus_trader.config import BacktestEngineConfig as BacktestEngineConfig
 from nautilus_trader.core.data import Data
 from nautilus_trader.core.rust.model import AccountType, BookType, OmsType
 from nautilus_trader.core.uuid import UUID4
@@ -81,6 +81,11 @@ from nautilus_trader.common.component import LogGuard
 from nautilus_trader.data.messages import DataCommand, DataResponse, SubscribeData, UnsubscribeData
 from nautilus_trader.execution.messages import BatchCancelOrders, CancelAllOrders, CancelOrder, ModifyOrder
 from nautilus_trader.model.position import Position
+from nautilus_trader.accounting.error import AccountError as AccountError
+from nautilus_trader.common.component import is_logging_pyo3 as is_logging_pyo3
+from nautilus_trader.common.config import InvalidConfiguration as InvalidConfiguration
+from nautilus_trader.core.inspect import is_nautilus_class as is_nautilus_class
+from nautilus_trader.data.engine import get_time_range_generator as get_time_range_generator
 
 class BacktestEngine:
     """
@@ -1020,6 +1025,17 @@ class SimulatedExchange:
         If `modules` contains a type other than `SimulationModule`.
     """
 
+    oto_full_trigger: bool
+    """If OTO child orders are released only on full parent fill.\n\n:returns: `bool`"""
+    use_market_order_acks: bool
+    """If OrderAccepted events will be generated for market orders.\n\n:returns: `bool`"""
+    liquidity_consumption: bool
+    """If liquidity consumption is tracked per price level.\n\n:returns: `bool`"""
+    queue_position: bool
+    """If queue position tracking is enabled for limit orders.\n\n:returns: `bool`"""
+    price_protection_points: int
+    """Defines an exchange-calculated price boundary (in points) to prevent marketable orders from executing at excessively aggressive prices.\n\n:returns: `int`"""
+
     _clock: TestClock
     _log: Logger
     id: Venue
@@ -1295,7 +1311,6 @@ class SimulatedExchange:
         """
         ...
     
-    def generate_inflight_command(self, command: TradingCommand) -> tuple[tuple[int, int], TradingCommand]: ...
 
 
     def process_order_book_delta(self, delta: OrderBookDelta) -> None:
@@ -1746,25 +1761,7 @@ class OrderMatchingEngine:
         """
         ...
         
-    def determine_market_fills_with_simulation(self, order: Order) -> list[tuple[Price, Quantity]]:
-        """
-        Determine market order fills using FillModel simulation if available.
-
-        This method first checks if the FillModel provides a simulated OrderBook
-        for fill simulation. If so, it uses that for fill determination. Otherwise,
-        it falls back to the standard market fill logic.
-        """
-        ...
     
-    def determine_limit_fills_with_simulation(self, order: Order) -> list[tuple[Price, Quantity]]:
-        """
-        Determine limit order fills using FillModel simulation if available.
-
-        This method first checks if the FillModel provides a simulated OrderBook
-        for fill simulation. If so, it uses that for fill determination. Otherwise,
-        it falls back to the standard limit fill logic.
-        """
-        ...
 
     def determine_market_price_and_volume(self, order: Order) -> list[tuple[Price, Quantity]]:
         """

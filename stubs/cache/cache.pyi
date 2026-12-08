@@ -44,6 +44,7 @@ from nautilus_trader.model.orders.base import Order
 from nautilus_trader.model.orders.list import OrderList
 from nautilus_trader.model.position import Position
 from nautilus_trader.trading.strategy import Strategy
+from nautilus_trader.core.rust.model import PriceType as PriceType_py
 
 class Cache(CacheFacade):
     """
@@ -61,6 +62,9 @@ class Cache(CacheFacade):
     TypeError
         If `config` is not of type `CacheConfig`.
     """
+
+    persist_account_events: bool
+    """If account state events are written to the backing database.\n\n:returns: `bool`"""
 
     _database: CacheDatabaseFacade | None
     _log: Any
@@ -3188,7 +3192,3 @@ class Cache(CacheFacade):
         """
         ...
 
-def process_own_order_map(
-    own_order_map: dict[Decimal, list[nautilus_pyo3.OwnBookOrder]],
-    order_cache: dict[ClientOrderId, Order],
-) -> dict[Decimal, list[Order]]: ...

@@ -550,7 +550,6 @@ class VariableIndexDynamicAverage(MovingAverage):
         If `cmo_ma_type` is ``VARIABLE_INDEX_DYNAMIC``.
     """
 
-    cmo: ChandeMomentumOscillator
     cmo_pct: float
     alpha: float
     value: float

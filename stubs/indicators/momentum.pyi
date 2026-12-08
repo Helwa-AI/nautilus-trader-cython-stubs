@@ -184,6 +184,13 @@ class Stochastics(Indicator):
     ----------
     https://www.forextraders.com/forex-education/forex-indicators/stochastics-indicator-explained/
     """
+
+    slowing: int
+    """The slowing period for %K smoothing.\n\n:returns: `int`"""
+    ma_type: Any
+    """The MA type for slowing and MA-based %D.\n\n:returns: `MovingAverageType`"""
+    d_method: str
+    """The %D calculation method ('ratio' or 'moving_average').\n\n:returns: `str`"""
     period_k: int
     period_d: int
     _highs: deque

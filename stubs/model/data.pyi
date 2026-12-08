@@ -21,8 +21,12 @@ from nautilus_trader.model.identifiers import InstrumentId
 from nautilus_trader.model.identifiers import TradeId
 from nautilus_trader.model.objects import Price
 from nautilus_trader.model.objects import Quantity
+from enum import IntFlag
 
 class BarAggregation(Enum): # skip-validate
+    YEAR = 17
+    RENKO = 18
+
     TICK = 1
     TICK_IMBALANCE = 2
     TICK_RUNS = 3
@@ -774,6 +778,9 @@ class DataType:
     the key and value contents of metadata must themselves be hashable.
 
     """
+
+    identifier: Any
+    """Optional catalog path identifier (can contain subdirs).\n\n:returns: `str | None`"""
 
     type: type
     metadata: dict
@@ -2881,6 +2888,9 @@ class OptionGreeks(Data):
 
     """
 
+    convention: Any
+    """Greeks convention (Black-Scholes or price-adjusted).\n\n:returns: `GreeksConvention`"""
+
     instrument_id: InstrumentId
     delta: float
     gamma: float
@@ -2942,3 +2952,8 @@ class OptionGreeks(Data):
 
         """
         ...
+
+
+class BarIntervalType(IntFlag):
+    LEFT_OPEN = 0
+    RIGHT_OPEN = 1

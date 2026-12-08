@@ -6,6 +6,7 @@ from nautilus_trader.backtest.exchange import SimulatedExchange
 from nautilus_trader.common.actor import Actor
 from nautilus_trader.common.component import Logger
 from nautilus_trader.core.data import Data
+from nautilus_trader.common.config import ActorConfig as ActorConfig
 
 _TZ_US_EAST: pytz.tzinfo.DstTzInfo
 
@@ -18,6 +19,8 @@ class SimulationModule(Actor):
     --------
     This class should not be used directly, but through a concrete subclass.
     """
+
+    exchange: SimulatedExchange
 
     def __init__(self, config: SimulationModuleConfig): ...
     def __repr__(self) -> str: ...

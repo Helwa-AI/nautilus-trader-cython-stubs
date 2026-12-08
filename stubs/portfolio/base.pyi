@@ -8,10 +8,16 @@ from nautilus_trader.model.objects import Currency
 from nautilus_trader.model.objects import Money
 from nautilus_trader.model.objects import Price
 
+from nautilus_trader.analysis.analyzer import PortfolioAnalyzer
 class PortfolioFacade:
     """
     Provides a read-only facade for a `Portfolio`.
     """
+
+    initialized: bool
+    """If the portfolio is initialized.\n\n:returns: `bool`"""
+    analyzer: PortfolioAnalyzer
+    """The portfolios analyzer.\n\n:returns: `PortfolioAnalyzer`"""
 
     def account(self, venue: Venue | None = None, account_id: AccountId | None = None) -> Account:
         """Abstract method (implement in subclass)."""

@@ -108,6 +108,20 @@ class StopLimitOrder(Order):
     https://www.interactivebrokers.com/en/trading/orders/stop-limit.php
     """
 
+    price: Price
+    """The order price (LIMIT).\n\n:returns: `Price`"""
+    trigger_price: Price
+    """The order trigger price (STOP).\n\n:returns: `Price`"""
+    trigger_type: TriggerType
+    """The trigger type for the order.\n\n:returns: `TriggerType`"""
+    expire_time_ns: int
+    """The order expiration (UNIX epoch nanoseconds), zero for no expiration.\n\n:returns: `uint64_t`"""
+    display_qty: Quantity
+    is_triggered: bool
+    """If the order has been triggered.\n\n:returns: `bool`"""
+    ts_triggered: int
+    """UNIX timestamp (nanoseconds) when the order was triggered (0 if not triggered).\n\n:returns: `uint64_t`"""
+
     def __init__(
         self,
         trader_id: TraderId,

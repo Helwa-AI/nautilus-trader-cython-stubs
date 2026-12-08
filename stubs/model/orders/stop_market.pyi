@@ -104,6 +104,13 @@ class StopMarketOrder(Order):
     https://www.interactivebrokers.com/en/trading/orders/stop.php
     """
 
+    trigger_price: Price
+    """The order trigger price (STOP).\n\n:returns: `Price`"""
+    trigger_type: TriggerType
+    """The trigger type for the order.\n\n:returns: `TriggerType`"""
+    expire_time_ns: int
+    """The order expiration (UNIX epoch nanoseconds), zero for no expiration.\n\n:returns: `uint64_t`"""
+
     def __init__(
         self,
         trader_id: TraderId,

@@ -19,6 +19,7 @@ from nautilus_trader.model.identifiers import ComponentId
 from nautilus_trader.model.identifiers import Identifier
 from nautilus_trader.model.identifiers import TraderId
 from nautilus_trader.serialization.base import Serializer
+from nautilus_trader.core.rust.common import ComponentState as PyComponentState
 
 _COMPONENT_CLOCKS: dict[UUID4, list[TestClock]]
 _FORCE_STOP: bool
@@ -447,7 +448,6 @@ class Clock:
         ...
 
 
-def get_component_clocks(instance_id: UUID4) -> list[TestClock]: ...
 def register_component_clock(instance_id: UUID4, clock: Clock) -> None: ...
 def deregister_component_clock(instance_id: UUID4, clock: Clock) -> None: ...
 def remove_instance_component_clocks(instance_id: UUID4) -> None: ...
@@ -750,9 +750,6 @@ REQ: str = ...
 RES: str = ...
 
 
-def set_logging_clock_realtime_mode() -> None: ...
-def set_logging_clock_static_mode() -> None: ...
-def set_logging_clock_static_time(time_ns: int) -> None: ...
 def log_color_from_str(value: str) -> LogColor: ...
 def log_color_to_str(value: LogColor) -> str: ...
 def log_level_from_str(value: str) -> LogLevel: ...
@@ -785,6 +782,8 @@ def init_logging(
     print_config: bool = False,
     max_file_size: int = 0,
     max_backup_count: int = 5,
+    fileout_sync_on_flush: bool = True,
+    buffered_stdout: bool = False,
 ) -> LogGuard:
     """
     Initialize the logging subsystem.
@@ -1000,8 +999,6 @@ class ComponentFSMFactory:
         """
         ...
 
-    @staticmethod
-    def create() -> nautilus_trader.core.fsm.FiniteStateMachine: ...
 
 
 class Component:
@@ -1043,6 +1040,10 @@ class Component:
     --------
     This class should not be used directly, but through a concrete subclass.
     """
+
+    _clock: Clock
+    _log: Logger
+    _msgbus: MessageBus
 
     trader_id: TraderId | None
     id: Identifier
@@ -1876,3 +1877,5 @@ class Throttler:
     def _process(self, event: TimeEvent) -> None: ...
     def _resume(self, event: TimeEvent) -> None: ...
 
+
+def sync_logger_to_disk() -> bool: ...

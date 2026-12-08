@@ -22,6 +22,23 @@ from nautilus_trader.model.objects import Currency
 from nautilus_trader.model.objects import Money
 from nautilus_trader.model.objects import Price
 from nautilus_trader.portfolio.base import PortfolioFacade
+from nautilus_trader.analysis import AvgLoser as AvgLoser
+from nautilus_trader.analysis import AvgWinner as AvgWinner
+from nautilus_trader.analysis import Expectancy as Expectancy
+from nautilus_trader.analysis import LongRatio as LongRatio
+from nautilus_trader.analysis import MaxLoser as MaxLoser
+from nautilus_trader.analysis import MaxWinner as MaxWinner
+from nautilus_trader.analysis import MinLoser as MinLoser
+from nautilus_trader.analysis import MinWinner as MinWinner
+from nautilus_trader.analysis import ProfitFactor as ProfitFactor
+from nautilus_trader.analysis import ReturnsAverage as ReturnsAverage
+from nautilus_trader.analysis import ReturnsAverageLoss as ReturnsAverageLoss
+from nautilus_trader.analysis import ReturnsAverageWin as ReturnsAverageWin
+from nautilus_trader.analysis import ReturnsVolatility as ReturnsVolatility
+from nautilus_trader.analysis import RiskReturnRatio as RiskReturnRatio
+from nautilus_trader.analysis import SharpeRatio as SharpeRatio
+from nautilus_trader.analysis import SortinoRatio as SortinoRatio
+from nautilus_trader.analysis import WinRate as WinRate
 
 class Portfolio(PortfolioFacade):
     """

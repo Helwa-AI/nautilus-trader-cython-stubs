@@ -19,6 +19,9 @@ class Command:
     This class should not be used directly, but through a concrete subclass.
     """
 
+    correlation_id: UUID4 | None
+    """The command correlation ID.\n\n:returns: `UUID4` or ``None``"""
+
     id: UUID4
     ts_init: int
 
@@ -126,6 +129,9 @@ class Request:
     --------
     This class should not be used directly, but through a concrete subclass.
     """
+
+    correlation_id: UUID4 | None
+    """The request correlation ID.\n\n:returns: `UUID4` or ``None``"""
 
     callback: Callable[[Any], None]
     id: UUID4

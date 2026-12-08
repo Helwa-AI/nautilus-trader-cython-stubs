@@ -1,6 +1,7 @@
 from nautilus_trader.model.data import Bar, QuoteTick, TradeTick
 from nautilus_trader.indicators.averages import MovingAverageType
 from nautilus_trader.indicators.base import Indicator
+from nautilus_trader.indicators.averages import MovingAverageFactory as MovingAverageFactory
 
 
 class AverageTrueRange(Indicator):

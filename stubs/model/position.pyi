@@ -20,6 +20,7 @@ from nautilus_trader.model.objects import Currency
 from nautilus_trader.model.objects import Money
 from nautilus_trader.model.objects import Price
 from nautilus_trader.model.objects import Quantity
+from nautilus_trader.core.rust.model import InstrumentClass
 
 class Position:
     """
@@ -42,6 +43,11 @@ class Position:
     ValueError
         If `fill.position_id` is ``None``.
     """
+
+    is_spot_currency: bool
+    """If the instrument is a spot currency pair.\n\n:returns: `bool`"""
+    instrument_class: InstrumentClass
+    """The position instrument class.\n\n:returns: `InstrumentClass`"""
 
     trader_id: TraderId
     strategy_id: StrategyId

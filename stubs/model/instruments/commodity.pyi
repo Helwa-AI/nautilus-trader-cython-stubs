@@ -100,6 +100,9 @@ class Commodity(Instrument):
 
     """
 
+    isin: str | None
+    """The instruments International Securities Identification Number (ISIN).\n\n:returns: `str` or ``None``"""
+
     def __init__(
         self,
         instrument_id: InstrumentId,
@@ -156,3 +159,4 @@ class Commodity(Instrument):
         ...
     @staticmethod
     def from_pyo3(pyo3_instrument: Any) -> Commodity: ...
+    def allows_negative_price(self) -> bool: ...

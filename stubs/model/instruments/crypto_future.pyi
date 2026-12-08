@@ -110,6 +110,9 @@ class CryptoFuture(Instrument):
 
     """
 
+    is_quanto: bool
+    """If the instrument is quanto.\n\n:returns: `bool`"""
+
     underlying: Currency
     settlement_currency: Currency
     activation_ns: int

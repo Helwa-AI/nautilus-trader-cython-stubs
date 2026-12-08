@@ -33,6 +33,12 @@ class DataClient(Component):
     --------
     This class should not be used directly, but through a concrete subclass.
     """
+
+    _cache: Cache
+    venue: Venue | None
+    """The clients venue ID (if applicable).\n\n:returns: `Venue` or ``None``"""
+    is_connected: bool
+    """If the client is connected.\n\n:returns: `bool`"""
     def __init__(
         self,
         client_id: ClientId,
@@ -964,3 +970,6 @@ class MarketDataClient(DataClient):
         params: dict[str, object],
     ) -> None:
         ...
+    def is_subscribed_order_book_deltas(self, instrument_id: InstrumentId) -> bool: ...
+    def is_subscribed_quote_ticks(self, instrument_id: InstrumentId) -> bool: ...
+    def is_subscribed_trade_ticks(self, instrument_id: InstrumentId) -> bool: ...

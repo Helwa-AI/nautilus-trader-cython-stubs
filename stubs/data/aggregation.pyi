@@ -20,12 +20,18 @@ from nautilus_trader.model.objects import Quantity
 from typing import Callable, Optional, Tuple, List, Union
 from datetime import datetime
 import pandas as pd
+from nautilus_trader.core.datetime import unix_nanos_to_dt as unix_nanos_to_dt
+from nautilus_trader.model.enums import ContinuousFutureAdjustmentType as ContinuousFutureAdjustmentType
+from nautilus_trader.common.enums import LogColor as LogColor
+from nautilus_trader.core.datetime import unix_nanos_to_iso8601 as unix_nanos_to_iso8601
 
 
 def find_closest_smaller_time(now: pd.Timestamp, daily_time_origin: pd.Timedelta, period: pd.Timedelta) -> pd.Timestamp: ...
 
 
 class BarBuilder:
+	_adjustment_mode: Any
+
 	price_precision: int
 	size_precision: int
 	initialized: bool
@@ -99,10 +105,18 @@ class ValueRunsBarAggregator(BarAggregator):
 
 
 class RenkoBarAggregator(BarAggregator):
+	brick_size: Any
+
 	def __init__(self, instrument: Instrument, bar_type: BarType, handler: Callable[[Bar], None]) -> None: ...
 
 
 class TimeBarAggregator(BarAggregator):
+	interval: timedelta
+	interval_ns: int
+	next_close_ns: int
+	stored_open_ns: int
+	first_close_ns: int
+
 	def __init__(
 		self,
 		instrument: Instrument,
@@ -128,6 +142,34 @@ class TimeBarAggregator(BarAggregator):
 
 
 class SpreadQuoteAggregator:
+	_spread_instrument_id: InstrumentId
+	_handler: Any
+	_clock: Clock
+	_legs: list
+	_greeks_calculator: GreeksCalculator
+	_update_interval_seconds: Any
+	_quote_build_delay: int
+	_timer_name: str
+	_leg_ids: list
+	_n_legs: int
+	_ratios: Any
+	_mid_prices: Any
+	_bid_prices: Any
+	_ask_prices: Any
+	_vegas: Any
+	_bid_ask_spreads: Any
+	_bid_sizes: Any
+	_ask_sizes: Any
+	_spread_instrument: Instrument
+	_is_futures_spread: bool
+	_disable_vega_pricing: bool
+	_vega_pricing_temporarily_disabled: bool
+	_vega_pricing_timeout_seconds: int
+	_vega_pricing_timeout_timer_name: str
+	_has_update: bool
+	historical_mode: bool
+	is_running: bool
+
 	def __init__(
 		self,
 		spread_instrument: Instrument,
@@ -137,6 +179,8 @@ class SpreadQuoteAggregator:
 		historical: bool = False,
 		update_interval_seconds: Optional[int] = None,
 		quote_build_delay: int = 0,
+		disable_vega_pricing: bool = False,
+		vega_pricing_timeout_seconds: int = 60,
 	) -> None: ...
 
 	def set_historical_mode(self, historical_mode: bool, handler: Callable[[QuoteTick], None], greeks_calculator: GreeksCalculator) -> None: ...

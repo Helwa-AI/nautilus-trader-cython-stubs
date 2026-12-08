@@ -44,6 +44,8 @@ from nautilus_trader.model.instruments.base import Instrument
 from nautilus_trader.model.instruments.synthetic import SyntheticInstrument
 from nautilus_trader.model.options import OptionChainSlice
 from nautilus_trader.portfolio.base import PortfolioFacade
+from nautilus_trader.common.executor import ActorExecutor as ActorExecutor
+from nautilus_trader.common.signal import generate_signal_class as generate_signal_class
 
 class Actor(Component):
     """
@@ -65,12 +67,16 @@ class Actor(Component):
     - Do not call components such as `clock` and `logger` in the `__init__` prior to registration.
     """
 
+    portfolio: PortfolioFacade
+    """The read-only portfolio for the actor.\n\n:returns: `PortfolioFacade`"""
+
     msgbus: MessageBus | None
     cache: CacheFacade | None
     clock: Clock | None
     greeks: GreeksCalculator | None
     log: Any # Logger type from Component
-    config: ActorConfig
+    @property
+    def config(self) -> ActorConfig: ...
     trader_id: UUID4 | None
     _log_events: bool
     _log_commands: bool
@@ -473,36 +479,6 @@ class Actor(Component):
         ----------
         data : Data
             The historical data received.
-
-        Warnings
-        --------
-        System method (not intended to be called by user code).
-
-        """
-        ...
-    def on_order_filled(self, event: OrderFilled) -> None:
-        """
-        Actions to be performed when running and receives an order filled event.
-
-        Parameters
-        ----------
-        event : OrderFilled
-            The event received.
-
-        Warnings
-        --------
-        System method (not intended to be called by user code).
-
-        """
-        ...
-    def on_order_canceled(self, event: OrderCanceled) -> None:
-        """
-        Actions to be performed when running and receives an order canceled event.
-
-        Parameters
-        ----------
-        event : OrderCanceled
-            The event received.
 
         Warnings
         --------
@@ -1348,34 +1324,6 @@ class Actor(Component):
 
         """
         ...
-    def subscribe_order_fills(self, instrument_id: InstrumentId) -> None:
-        """
-        Subscribe to all order fills for the given instrument ID.
-
-        Once subscribed, any matching order fills published on the message bus are forwarded
-        to the `on_order_filled` handler.
-
-        Parameters
-        ----------
-        instrument_id : InstrumentId
-            The instrument to subscribe to fills for.
-
-        """
-        ...
-    def subscribe_order_cancels(self, instrument_id: InstrumentId) -> None:
-        """
-        Subscribe to all order cancels for the given instrument ID.
-
-        Once subscribed, any matching order cancels published on the message bus are forwarded
-        to the `on_order_canceled` handler.
-
-        Parameters
-        ----------
-        instrument_id : InstrumentId
-            The instrument to subscribe to cancels for.
-
-        """
-        ...
     def unsubscribe_data(
         self,
         data_type: DataType,
@@ -1715,34 +1663,6 @@ class Actor(Component):
             If ``None`` then will be inferred from the venue in the instrument ID.
         params : dict[str, Any], optional
             Additional parameters potentially used by a specific client.
-
-        """
-        ...
-    def unsubscribe_order_fills(
-        self,
-        instrument_id: InstrumentId,
-    ) -> None:
-        """
-        Unsubscribe from all order fills for the given instrument ID.
-
-        Parameters
-        ----------
-        instrument_id : InstrumentId
-            The instrument to unsubscribe from fills for.
-
-        """
-        ...
-    def unsubscribe_order_cancels(
-        self,
-        instrument_id: InstrumentId,
-    ) -> None:
-        """
-        Unsubscribe from order cancel notifications for the given instrument ID.
-
-        Parameters
-        ----------
-        instrument_id : InstrumentId
-            The instrument to unsubscribe from cancel events for.
 
         """
         ...

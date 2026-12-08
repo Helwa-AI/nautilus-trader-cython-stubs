@@ -12,6 +12,8 @@ from nautilus_trader.model.data import OrderBookDelta
 from nautilus_trader.model.data import QuoteTick
 from nautilus_trader.model.data import TradeTick
 from nautilus_trader.model.instruments.base import Instrument
+from nautilus_trader.model.enums import book_action_from_str as book_action_from_str
+from nautilus_trader.model.enums import order_side_from_str as order_side_from_str
 
 BAR_PRICES: tuple[str, str, str, str]
 BAR_COLUMNS: tuple[str, str, str, str, str]
@@ -237,6 +239,8 @@ class TradeTickDataWrangler:
     instrument : Instrument
         The instrument for the data wrangler.
     """
+
+    processed_data: Any
 
     instrument: Instrument
     def __init__(self, instrument: Instrument) -> None: ...

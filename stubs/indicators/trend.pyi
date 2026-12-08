@@ -3,6 +3,7 @@ from nautilus_trader.model.enums import PriceType
 from nautilus_trader.indicators.averages import MovingAverageType
 from nautilus_trader.indicators.base import Indicator
 from nautilus_trader.model.data import Bar, QuoteTick, TradeTick
+from nautilus_trader.indicators.averages import MovingAverageFactory as MovingAverageFactory
 
 
 class ArcherMovingAveragesTrends(Indicator):
@@ -77,6 +78,8 @@ class DirectionalMovement(Indicator):
     ma_type : MovingAverageType
         The moving average type for the indicator (cannot be None).
     """
+
+    value: float
     period: int
     pos: float
     neg: float
@@ -120,7 +123,6 @@ class MovingAverageConvergenceDivergence(Indicator):
     """
     fast_period: int
     slow_period: int
-    price_type: PriceType
     value: float
 
     def __init__(

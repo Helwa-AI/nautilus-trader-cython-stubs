@@ -39,6 +39,7 @@ from nautilus_trader.data.messages import UnsubscribeTradeTicks
 from nautilus_trader.data.messages import SubscribeOptionGreeks
 from nautilus_trader.data.messages import UnsubscribeOptionGreeks
 from nautilus_trader.model.identifiers import ClientId
+from nautilus_trader.core.uuid import UUID4 as UUID4
 
 class BacktestDataClient(DataClient):
     """

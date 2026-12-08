@@ -3,6 +3,8 @@ from nautilus_trader.indicators.averages import MovingAverageType
 from nautilus_trader.indicators.base import Indicator
 from nautilus_trader.model.data import Bar
 import pandas as pd
+from nautilus_trader.indicators.averages import MovingAverageFactory as MovingAverageFactory
+from nautilus_trader.indicators.volatility import AverageTrueRange as AverageTrueRange
 
 
 class OnBalanceVolume(Indicator):
@@ -20,6 +22,9 @@ class OnBalanceVolume(Indicator):
     ValueError
         If `period` is negative (< 0).
     """
+
+    period: int
+    value: float
 
     def __init__(self, period: int = 0) -> None: ...
     def handle_bar(self, bar: Bar) -> None:
@@ -59,6 +64,8 @@ class VolumeWeightedAveragePrice(Indicator):
     """
     An indicator which calculates the volume weighted average price for the day.
     """
+
+    value: float
 
     def __init__(self) -> None: ...
     def handle_bar(self, bar: Bar) -> None:
@@ -111,6 +118,11 @@ class KlingerVolumeOscillator(Indicator):
     ma_type : MovingAverageType
         The moving average type for the calculations.
     """
+
+    fast_period: int
+    slow_period: int
+    signal_period: int
+    value: float
 
     def __init__(
         self,
@@ -177,6 +189,10 @@ class Pressure(Indicator):
     ValueError
         If `atr_floor` is negative (< 0).
     """
+
+    period: int
+    value: float
+    value_cumulative: float
 
     def __init__(
         self,

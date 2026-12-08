@@ -22,11 +22,7 @@ class TieredTickScheme(TickScheme):
         If `name` is not a valid string.
     """
 
-    price_precision: int
-    tiers: list[tuple[float, float, float]]
-    max_ticks_per_tier: int
     ticks: np.ndarray
-    tick_count: int
 
     def __init__(
         self,

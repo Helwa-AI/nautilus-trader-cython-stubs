@@ -33,6 +33,7 @@ from nautilus_trader.model.position import Position
 from nautilus_trader.trading.strategy import Strategy
 from nautilus_trader.core.message import Command
 from nautilus_trader.execution.messages import QueryAccount
+from nautilus_trader.common.config import InvalidConfiguration as InvalidConfiguration
 
 
 class ExecutionEngine(Component):
@@ -57,6 +58,28 @@ class ExecutionEngine(Component):
     TypeError
         If `config` is not of type `ExecEngineConfig`.
     """
+
+    _topic_cache_order_events: dict[StrategyId, str]
+    _topic_cache_position_events: dict[StrategyId, str]
+    _topic_cache_fill_events: dict[InstrumentId, str]
+    _topic_cache_cancel_events: dict[InstrumentId, str]
+    _topic_cache_commands: dict[ClientId, str]
+    allow_overfills: bool
+    """If order fills exceeding order quantity are allowed (logs warning instead of raising).\n\n:returns: `bool`"""
+    purge_closed_orders_interval_mins: Any
+    """The interval (minutes) between purging closed orders from the cache.\n\n:returns: `int or None`"""
+    purge_closed_orders_buffer_mins: Any
+    """The buffer (minutes) from when an order was closed before it can be purged.\n\n:returns: `int or None`"""
+    purge_closed_positions_interval_mins: Any
+    """The interval (minutes) between purging closed positions from the cache.\n\n:returns: `int or None`"""
+    purge_closed_positions_buffer_mins: Any
+    """The buffer (minutes) from when a position was closed before it can be purged.\n\n:returns: `int or None`"""
+    purge_account_events_interval_mins: Any
+    """The interval (minutes) between purging account events from the cache.\n\n:returns: `int or None`"""
+    purge_account_events_lookback_mins: Any
+    """The lookback window (minutes) for account events before they can be purged.\n\n:returns: `int or None`"""
+    purge_from_database: bool
+    """If purging operations will also delete from the backing database.\n\n:returns: `bool`"""
 
     _cache: Cache
     _clients: dict[ClientId, ExecutionClient]

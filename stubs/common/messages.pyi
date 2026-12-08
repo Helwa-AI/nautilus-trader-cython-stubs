@@ -26,6 +26,13 @@ class ShutdownSystem(Command):
         The reason for the shutdown command (can be None).
     """
 
+    trader_id: TraderId
+    """The trader ID associated with the event.\n\n:returns: `TraderId`"""
+    component_id: Identifier
+    """The component ID associated with the event.\n\n:returns: `Identifier`"""
+    reason: str | None
+    """The reason for the shutdown command.\n\n:returns: `str` or ``None``"""
+
     def __init__(
         self,
         trader_id: TraderId,
@@ -90,6 +97,17 @@ class ComponentStateChanged(Event):
     ts_init : uint64_t
         UNIX timestamp (nanoseconds) when the object was initialized.
     """
+
+    trader_id: TraderId
+    """The trader ID associated with the event.\n\n:returns: `TraderId`"""
+    component_id: Identifier
+    """The component ID associated with the event.\n\n:returns: `Identifier`"""
+    component_type: str
+    """The component type associated with the event.\n\n:returns: `str`"""
+    state: ComponentState
+    """The component state.\n\n:returns: `ComponentState`"""
+    config: dict
+    """The component configuration.\n\n:returns: `dict[str, Any]`"""
 
     def __init__(
         self,
@@ -184,6 +202,9 @@ class RiskEvent(Event):
         UNIX timestamp (nanoseconds) when the object was initialized.
     """
 
+    trader_id: TraderId
+    """The trader ID associated with the event.\n\n:returns: `TraderId`"""
+
     def __init__(
         self,
         trader_id: TraderId,
@@ -247,6 +268,11 @@ class TradingStateChanged(RiskEvent):
     ts_init : uint64_t
         UNIX timestamp (nanoseconds) when the object was initialized.
     """
+
+    state: TradingState
+    """The trading state for the event.\n\n:returns: `TradingState`"""
+    config: dict
+    """The risk engine configuration.\n\n:returns: `dict[str, Any]`"""
 
     def __init__(
         self,
